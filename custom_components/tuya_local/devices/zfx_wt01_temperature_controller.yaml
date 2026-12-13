@@ -1,0 +1,68 @@
+name: Thermocouple temperature controller
+
+products:
+  - id: 0nevrxzyy5onti55
+    model: ZFX-WT01
+
+entities:
+  - entity: sensor
+    class: temperature
+    dps:
+      - id: 101
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+
+  - entity: switch
+    name: Relay
+    dps:
+      - id: 113
+        name: switch
+        type: boolean
+
+  - entity: select
+    name: Operating mode
+    dps:
+      - id: 127
+        name: option
+        type: string
+        mapping:
+          - dps_val: auto
+            value: Auto
+          - dps_val: hand
+            value: Manual
+
+  - entity: select
+    name: Heating cooling mode
+    dps:
+      - id: 115
+        name: option
+        type: string
+        mapping:
+          - dps_val: heat
+            value: Heating
+          - dps_val: cool
+            value: Cooling
+
+  - entity: number
+    name: Cooling temperature
+    dps:
+      - id: 103
+        name: value
+        type: integer
+        unit: C
+        range:
+          min: -99
+          max: 999
+
+  - entity: number
+    name: Heating temperature
+    dps:
+      - id: 123
+        name: value
+        type: integer
+        unit: C
+        range:
+          min: -99
+          max: 999
